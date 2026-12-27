@@ -14,5 +14,13 @@
   },
   "dependencies": {
     "commander": "^12.1.0"
+  },
+  "pkg": {
+    "scripts": [
+      "dnshe-tool.js"
+    ],
+    "assets": [
+      "node_modules/**/*"
+    ]
   }
 }

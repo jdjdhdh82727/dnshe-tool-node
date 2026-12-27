@@ -1,4 +1,4 @@
-name: Release Binaries
+name: Release Binaries (Bun)
 
 on:
   push:
@@ -18,22 +18,22 @@ jobs:
       matrix:
         include:
           - target: linux-x64
-            pkg_target: node18-linux-x64
+            bun_target: bun-linux-x64
             output: dnshe-tool-linux-x86_64
           - target: linux-arm64
-            pkg_target: node18-linux-arm64
+            bun_target: bun-linux-arm64
             output: dnshe-tool-linux-arm64
           - target: win-x64
-            pkg_target: node18-win-x64
+            bun_target: bun-windows-x64
             output: dnshe-tool-windows-amd64.exe
           - target: win-arm64
-            pkg_target: node18-win-arm64
+            bun_target: bun-windows-arm64
             output: dnshe-tool-windows-arm64.exe
           - target: macos-x64
-            pkg_target: node18-macos-x64
+            bun_target: bun-darwin-x64
             output: dnshe-tool-macos-x86_64
           - target: macos-arm64
-            pkg_target: node18-macos-arm64
+            bun_target: bun-darwin-arm64
             output: dnshe-tool-macos-arm64
 
     steps:
@@ -48,13 +48,13 @@ jobs:
       - name: Install dependencies
         run: npm install commander
 
-      - name: Install @yao-pkg/pkg
-        run: npm install -g @yao-pkg/pkg
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
-      - name: Build binary (${{ matrix.target }})
+      - name: Build binary with bun build
         run: |
           mkdir -p dist
-          pkg dnshe-tool.js --targets ${{ matrix.pkg_target }} --output dist/${{ matrix.output }}
+          bun build dnshe-tool.js --compile --target=${{ matrix.bun_target }} --outfile dist/${{ matrix.output }}
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
